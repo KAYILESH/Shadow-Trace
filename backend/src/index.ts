@@ -1,3 +1,6 @@
+import fs from "fs";
+import http from "http";
+import path from "path";
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -16,12 +19,14 @@ import deletionsRouter from "./routes/deletions";
 import cloneDetectRouter from "./routes/clone-detect";
 import domainPredictRouter from "./routes/domain-predict";
 import qrScanRouter from "./routes/qr-scan";
+import didRouter from "./routes/did";
 
-dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const app = express();
-const PORT = process.env.PORT || 3001;
-const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
+const PORT = Number(process.env.PORT) || 3000;
+const HOSTNAME = process.env.HOST || "localhost";
+const FRONTEND_URL = process.env.FRONTEND_URL || `http://localhost:${PORT}`;
 
 // ── Middleware ─────────────────────────────────────────────────────────────────
 const allowedOrigins = [
@@ -33,9 +38,10 @@ const allowedOrigins = [
 ];
 
 app.use(
+  "/api",
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (e.g. curl, Postman, server-to-server)
+      // Allow requests with no origin (e.g. curl, Postman, server-to-server, same-origin)
       if (!origin) return callback(null, true);
       const allowed = allowedOrigins.some((o) =>
         typeof o === "string" ? o === origin : o.test(origin)
@@ -48,8 +54,8 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true }));
+app.use("/api", express.json({ limit: "10mb" }));
+app.use("/api", express.urlencoded({ extended: true }));
 
 // ── Health check ───────────────────────────────────────────────────────────────
 app.get("/health", (_req, res) => {
@@ -70,16 +76,76 @@ app.use("/api/deletions", deletionsRouter);
 app.use("/api/clone-detect", cloneDetectRouter);
 app.use("/api/domain-predict", domainPredictRouter);
 app.use("/api/qr-scan", qrScanRouter);
+app.use("/api/did", didRouter);
 
-// ── 404 handler ───────────────────────────────────────────────────────────────
-app.use((_req, res) => {
+// ── API 404 handler (keep before Next.js catch-all) ──────────────────────────
+app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
 
-// ── Start server ──────────────────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`✅ ScanRadar backend running on port ${PORT}`);
-  console.log(`   Health check: http://localhost:${PORT}/health`);
+// ── Start unified server (Express API + Next.js frontend on same port) ────────
+async function startServer(): Promise<void> {
+  const frontendDir = path.resolve(__dirname, "../../frontend");
+  const serveFrontend =
+    process.env.SERVE_FRONTEND !== "false" && fs.existsSync(frontendDir);
+
+  if (!serveFrontend) {
+    app.use((_req, res) => {
+      res.status(404).json({ error: "Route not found" });
+    });
+
+    app.listen(PORT, () => {
+      console.log(`✅ ScanRadar backend running on port ${PORT}`);
+      console.log(`   Health check: http://localhost:${PORT}/health`);
+    });
+    return;
+  }
+
+  const server = http.createServer(app);
+  const dev = process.env.NODE_ENV !== "production";
+  const nextModulePath = require.resolve("next", { paths: [frontendDir] });
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const createNextServer = require(nextModulePath) as (opts: {
+    dev: boolean;
+    dir: string;
+    hostname: string;
+    port: number;
+    httpServer: http.Server;
+  }) => {
+    prepare: () => Promise<void>;
+    getRequestHandler: () => (
+      req: http.IncomingMessage,
+      res: http.ServerResponse
+    ) => Promise<void>;
+  };
+
+  const nextApp = createNextServer({
+    dev,
+    dir: frontendDir,
+    hostname: HOSTNAME,
+    port: PORT,
+    httpServer: server,
+  });
+
+  await nextApp.prepare();
+  const handle = nextApp.getRequestHandler();
+
+  app.use((req, res) => {
+    void handle(req, res);
+  });
+
+  server.listen(PORT, () => {
+    console.log(
+      `✅ ScanRadar frontend & backend running on http://localhost:${PORT}`
+    );
+    console.log(`   Health check: http://localhost:${PORT}/health`);
+    console.log(`   API base:     http://localhost:${PORT}/api/*`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error("❌ Failed to start ScanRadar server:", err);
+  process.exit(1);
 });
 
 export default app;

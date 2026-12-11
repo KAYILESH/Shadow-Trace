@@ -11,8 +11,7 @@
 import { createBrowserClient } from "@supabase/ssr";
 
 // ── Backend base URL ──────────────────────────────────────────────────────────
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
 
 // ── Get the current user's JWT access token from Supabase ────────────────────
 async function getAccessToken(): Promise<string | null> {
@@ -180,6 +179,25 @@ export const api = {
         body: JSON.stringify({ url }),
       }),
     getHistory: () => apiFetch("/api/qr-scan"),
+  },
+
+  // Decentralized Identity (DID)
+  did: {
+    /** Create a DID for the current user. Idempotent — safe to call if one already exists. */
+    create: () =>
+      apiFetch("/api/did/create", { method: "POST" }),
+
+    /** Fetch the current user's DID record. Rejects with 404 error if not created yet. */
+    get: () =>
+      apiFetch("/api/did"),
+
+    /** Verify the current user's DID via HMAC challenge-response. */
+    verify: () =>
+      apiFetch("/api/did/verify", { method: "POST" }),
+
+    /** Public: check if a specific DID is verified. Does not require auth. */
+    check: (did: string) =>
+      apiFetch(`/api/did/check/${encodeURIComponent(did)}`),
   },
 };
 

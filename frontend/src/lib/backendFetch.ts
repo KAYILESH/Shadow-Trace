@@ -12,8 +12,7 @@
 
 import { createBrowserClient } from "@supabase/ssr";
 
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001";
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
 
 async function getToken(): Promise<string | null> {
   const supabase = createBrowserClient(

@@ -15,6 +15,7 @@ import {
   Sparkles,
   Radar,
   QrCode,
+  Fingerprint,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,16 +24,17 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 const navItems = [
-  { name: "Overview",      icon: LayoutDashboard, href: "/dashboard",          badge: null      },
-  { name: "Analytics",     icon: BarChart2,        href: "/dashboard/analytics", badge: null      },
-  { name: "AI Advisor",    icon: Sparkles,         href: "/dashboard/advisor",   badge: null      },
-  { name: "Scans",         icon: Search,           href: "/dashboard/scans",     badge: null      },
-  { name: "Risk Score",    icon: ShieldAlert,      href: "/dashboard/risk",      badge: null      },
-  { name: "Domain Predict",icon: Radar,            href: "/dashboard/predict",   badge: null      },
-  { name: "QR Scanner",    icon: QrCode,           href: "/dashboard/qr-scan",   badge: "New"     },
+  { name: "Overview",          icon: LayoutDashboard, href: "/dashboard",           badge: null      },
+  { name: "Analytics",         icon: BarChart2,        href: "/dashboard/analytics", badge: null      },
+  { name: "AI Advisor",        icon: Sparkles,         href: "/dashboard/advisor",   badge: null      },
+  { name: "Scans",             icon: Search,           href: "/dashboard/scans",     badge: null      },
+  { name: "Risk Score",        icon: ShieldAlert,      href: "/dashboard/risk",      badge: null      },
+  { name: "Domain Predict",    icon: Radar,            href: "/dashboard/predict",   badge: null      },
+  { name: "QR Scanner",        icon: QrCode,           href: "/dashboard/qr-scan",   badge: "New"     },
+  { name: "DID Identity",      icon: Fingerprint,      href: "/dashboard/identity",  badge: "New"     },
   // { name: "Deletion Center", icon: Trash2, href: "/dashboard/deletions", badge: null }, // TODO: re-enable when ready
-  { name: "Notifications", icon: Bell,             href: "/dashboard/notifications", badge: null  },
-  { name: "Settings",      icon: Settings,         href: "/dashboard/settings",  badge: null      },
+  { name: "Notifications",     icon: Bell,             href: "/dashboard/notifications", badge: null  },
+  { name: "Settings",          icon: Settings,         href: "/dashboard/settings",  badge: null      },
 ];
 
 // ── Sidebar Profile (fetches avatar_config + name live) ───────────────────────
