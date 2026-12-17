@@ -83,27 +83,38 @@ app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
 
-// ── Start unified server (Express API + Next.js frontend on same port) ────────
+// ── Start unified server (Express API + Next.js frontend when available) ──────
+function resolveNextModule(frontendDir: string): string | null {
+  try {
+    return require.resolve("next", { paths: [frontendDir] });
+  } catch {
+    return null;
+  }
+}
+
 async function startServer(): Promise<void> {
   const frontendDir = path.resolve(__dirname, "../../frontend");
-  const serveFrontend =
-    process.env.SERVE_FRONTEND !== "false" && fs.existsSync(frontendDir);
+  const dev = process.env.NODE_ENV !== "production";
+  const nextModulePath =
+    process.env.SERVE_FRONTEND !== "false" && fs.existsSync(frontendDir)
+      ? resolveNextModule(frontendDir)
+      : null;
+  const hasFrontendBuild =
+    dev || fs.existsSync(path.join(frontendDir, ".next"));
 
-  if (!serveFrontend) {
+  if (!nextModulePath || !hasFrontendBuild) {
     app.use((_req, res) => {
       res.status(404).json({ error: "Route not found" });
     });
 
     app.listen(PORT, () => {
-      console.log(`✅ ScanRadar backend running on port ${PORT}`);
+      console.log(`✅ ScanRadar backend running on port ${PORT} (API-only mode)`);
       console.log(`   Health check: http://localhost:${PORT}/health`);
     });
     return;
   }
 
   const server = http.createServer(app);
-  const dev = process.env.NODE_ENV !== "production";
-  const nextModulePath = require.resolve("next", { paths: [frontendDir] });
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const createNextServer = require(nextModulePath) as (opts: {
     dev: boolean;
