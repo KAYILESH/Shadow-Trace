@@ -131,7 +131,7 @@ export default function FeaturesSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
+            className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
           >
             Your <span className="text-gradient-primary">Complete Shield</span>{" "}
             Against Digital Exposure
@@ -141,7 +141,7 @@ export default function FeaturesSection() {
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 text-base text-muted-foreground sm:text-lg"
+            className="mt-4 text-base text-foreground/75 sm:text-lg"
           >
             Six powerful layers of protection that work together to make your
             digital presence invisible to threats.
@@ -164,7 +164,7 @@ export default function FeaturesSection() {
               >
               <motion.div
                 variants={cardVariants}
-                className={`group relative rounded-2xl glass p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 cursor-pointer ${colors.glow}`}
+                className={`group relative rounded-2xl glass bg-white/90 p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 cursor-pointer ${colors.glow}`}
               >
                 {/* Top gradient line */}
                 <div
@@ -182,7 +182,7 @@ export default function FeaturesSection() {
                 <h3 className="text-lg font-bold text-foreground">{feature.title}</h3>
 
                 {/* Description */}
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-foreground/75">
                   {feature.description}
                 </p>
 

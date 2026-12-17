@@ -11,10 +11,10 @@ export default function Footer() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-foreground/70">
             © {new Date().getFullYear()} ScanRadar. All rights reserved.
           </p>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2 text-xs text-foreground/70">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />

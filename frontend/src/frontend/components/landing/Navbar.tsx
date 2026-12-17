@@ -20,6 +20,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -63,25 +64,42 @@ export default function Navbar() {
             </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="relative px-4 py-2 text-sm font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground group"
-              >
-                {link.label}
-                <span className="absolute inset-x-4 -bottom-px h-px scale-x-0 bg-gradient-to-r from-primary to-secondary transition-transform duration-300 group-hover:scale-x-100" />
-              </a>
-            ))}
+          {/* Desktop Navigation — Liquid Glass Pill with Flow Effect */}
+          <nav
+            onMouseLeave={() => setHoveredNav(null)}
+            className="relative hidden items-center gap-1 rounded-full border border-white/85 bg-white/75 p-1.5 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_28px_-4px_rgba(15,23,42,0.12),0_0_20px_rgba(255,107,0,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] md:flex"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
+            />
+            {navLinks.map((link) => {
+              const isHovered = hoveredNav === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onMouseEnter={() => setHoveredNav(link.href)}
+                  className="relative z-10 rounded-full px-4 py-1.5 text-sm font-semibold text-foreground/85 transition-colors duration-300 hover:text-primary"
+                >
+                  {isHovered && (
+                    <motion.span
+                      layoutId="nav-liquid-flow"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-full border border-primary/25 bg-gradient-to-r from-primary/15 via-secondary/15 to-primary/20 animate-gradient backdrop-blur-md shadow-[0_2px_14px_rgba(255,107,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.9)]"
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </a>
+              );
+            })}
           </nav>
 
           {/* CTA + Mobile Toggle */}
           <div className="flex items-center gap-3">
             <a
               href="/login"
-              className="hidden items-center gap-2 rounded-full border border-black/10 bg-black/5 px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-300 hover:border-black/10 hover:bg-black/10 md:flex"
+              className="hidden items-center gap-2 rounded-full border border-white/85 bg-white/75 px-5 py-2.5 text-sm font-semibold text-foreground backdrop-blur-xl shadow-[0_4px_16px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-white md:flex"
             >
               <LogIn className="h-4 w-4" />
               Sign In
@@ -90,7 +108,7 @@ export default function Navbar() {
               href="/register"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-primary to-[#00D4AA] px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/15 transition-all duration-300 hover:shadow-primary/25 md:flex"
+              className="hidden items-center gap-2 rounded-full border border-primary/50 bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_0_20px_rgba(255,107,0,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-none hover:bg-foreground hover:border-primary/70 hover:text-white hover:shadow-[0_0_26px_rgba(255,107,0,0.45)] md:flex"
             >
               <Fingerprint className="h-4 w-4" />
               Get Started
@@ -98,7 +116,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-white md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:hidden"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -132,7 +150,7 @@ export default function Navbar() {
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.15 + i * 0.07 }}
-                  className="text-2xl font-semibold text-white/80 transition-colors hover:text-primary"
+                  className="text-2xl font-semibold text-foreground/85 transition-colors hover:text-primary"
                 >
                   {link.label}
                 </motion.a>
@@ -142,7 +160,7 @@ export default function Navbar() {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.38 }}
-                className="text-2xl font-semibold text-white/80 transition-colors hover:text-primary"
+                className="text-2xl font-semibold text-foreground/85 transition-colors hover:text-primary"
               >
                 Sign In
               </motion.a>
@@ -151,7 +169,7 @@ export default function Navbar() {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.45 }}
-                className="mt-4 flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-[#00D4AA] px-8 py-3 text-base font-semibold text-primary-foreground"
+                className="mt-4 flex items-center gap-2 rounded-full border border-primary/50 bg-gradient-to-r from-primary to-secondary px-8 py-3 text-base font-semibold text-primary-foreground shadow-[0_0_20px_rgba(255,107,0,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-none hover:bg-foreground hover:border-primary/70 hover:text-white hover:shadow-[0_0_26px_rgba(255,107,0,0.45)]"
               >
                 <Fingerprint className="h-5 w-5" />
                 Get Started

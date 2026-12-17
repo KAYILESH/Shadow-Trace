@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1F2937"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#FF3300" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF3300" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="540" fill="url(#bg)"/>
+  <rect width="720" height="540" fill="url(#glow)"/>
+  <g opacity="0.14" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="135" x2="720" y2="135"/><line x1="0" y1="270" x2="720" y2="270"/><line x1="0" y1="405" x2="720" y2="405"/>
+    <line x1="180" y1="0" x2="180" y2="540"/><line x1="360" y1="0" x2="360" y2="540"/><line x1="540" y1="0" x2="540" y2="540"/>
+  </g>
+  <path d="M520 120 L620 165 V270 C620 345 570 395 520 420 C470 395 420 345 420 270 V165 Z" fill="#FF3300" fill-opacity="0.14" stroke="#FF3300" stroke-width="3"/><path d="M485 270 L512 298 L562 242" fill="none" stroke="#FF8C00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="52" y="56" width="210" height="40" rx="20" fill="#FF3300" fill-opacity="0.18" stroke="#FF3300" stroke-opacity="0.5"/>
+  <text x="157" y="82" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">IDENTITY VAULT</text>
+  <text x="52" y="390" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800">Zero-Knowledge DID</text>
+  <text x="52" y="446" fill="#FF3300" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700">Ed25519 Verified</text>
+  <rect x="52" y="478" width="130" height="6" rx="3" fill="#FF8C00"/>
+</svg>

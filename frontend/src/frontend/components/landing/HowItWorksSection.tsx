@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -77,7 +77,7 @@ export default function HowItWorksSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
+            className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl"
           >
             Four Steps to{" "}
             <span className="text-gradient-primary">Digital Invisibility</span>
@@ -87,7 +87,7 @@ export default function HowItWorksSection() {
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 text-base text-muted-foreground sm:text-lg"
+            className="mt-4 text-base text-foreground/75 sm:text-lg"
           >
             From discovery to protection — our automated pipeline handles
             everything while you focus on what matters.
@@ -123,7 +123,7 @@ export default function HowItWorksSection() {
 
                   {/* Card */}
                   <div
-                    className={`group glass rounded-2xl p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(0,245,212,0.08)] ${
+                    className={`group glass bg-white/90 rounded-2xl p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(255,107,0,0.08)] ${
                       isEven
                         ? "lg:col-start-1 lg:text-right"
                         : "lg:col-start-2"
@@ -140,17 +140,17 @@ export default function HowItWorksSection() {
                         <step.icon className="h-6 w-6 text-primary" />
                       </div>
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-widest text-primary/60">
+                        <span className="text-xs font-bold uppercase tracking-widest text-primary/75">
                           Step {step.num}
                         </span>
-                        <h3 className="text-xl font-bold text-white">
+                        <h3 className="text-xl font-bold text-foreground">
                           {step.title}
                         </h3>
                       </div>
                     </div>
 
                     <p
-                      className={`mt-4 text-sm leading-relaxed text-muted-foreground ${
+                      className={`mt-4 text-sm leading-relaxed text-foreground/75 ${
                         isEven ? "lg:text-right" : ""
                       }`}
                     >
@@ -166,7 +166,7 @@ export default function HowItWorksSection() {
                       {step.details.map((d) => (
                         <span
                           key={d}
-                          className="rounded-full border border-black/10 bg-black/5 px-3 py-1 text-[11px] font-medium text-muted-foreground"
+                          className="rounded-full border border-black/10 bg-black/5 px-3 py-1 text-[11px] font-medium text-foreground/75"
                         >
                           {d}
                         </span>
